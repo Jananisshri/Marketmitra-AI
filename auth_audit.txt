@@ -1,0 +1,22 @@
+
+Searching for Amplify.configure
+
+Searching for signIn
+
+Searching for signUp(
+
+Searching for fetchAuthSession
+Line 3: import { fetchAuthSession } from 'aws-amplify/auth'
+Line 633: const session = await fetchAuthSession();
+Line 779: const session = await fetchAuthSession();
+Line 971: const session = await fetchAuthSession()
+Line 1261: const session = await fetchAuthSession()
+Line 1415: const session = await fetchAuthSession()
+Line 1537: const session = await fetchAuthSession()
+
+Searching for signOut
+Line 4146: {i18t('signOut')}
+
+Searching for getCurrentUser
+
+Searching for isLoggedIn

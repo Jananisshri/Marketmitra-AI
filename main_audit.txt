@@ -1,0 +1,23 @@
+
+Searching src/main.jsx for Amplify.configure
+Line 9: Amplify.configure(awsExports)
+
+Checking aws-exports.js:
+Line 1: const awsmobile = {
+Line 2: aws_project_region: "ap-south-1",
+Line 3: 
+Line 4: aws_cognito_region: "ap-south-1",
+Line 5: 
+Line 6: aws_user_pools_id: "ap-south-1_lemDNdiOG",
+Line 7: 
+Line 8: aws_user_pools_web_client_id: "46luqgp4ituibqfjr58390cjo2",
+Line 9: 
+Line 10: Auth: {
+Line 11: region: "ap-south-1",
+Line 12: userPoolId: "ap-south-1_lemDNdiOG",
+Line 13: userPoolWebClientId: "46luqgp4ituibqfjr58390cjo2",
+Line 14: },
+Line 15: }
+Line 16: 
+Line 17: export default awsmobile
+Line 18: 

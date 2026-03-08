@@ -1,0 +1,15 @@
+
+Searching: isDownloading
+L556: const [isDownloading, setIsDownloading] = useState(false);
+L4822: <button className="share-btn" style={{ background: 'white', color: 'var(--dark)', border: '2px solid var(--border)' }} onClick={downloadPosterPDF} disabled={isDownloading}>
+L4823: <Download size={20} /> {isDownloading ? 'Preparing...' : t.download}
+
+Searching: isSaving
+
+Searching: handleDone
+L1228: const handleDone = () => {
+L4587: <button className="generate-btn" style={{ background: 'var(--green)' }} onClick={handleDone}>
+
+Searching: t.done
+L4588: {t.done}
+L4832: {t.done}

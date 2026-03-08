@@ -1,0 +1,119 @@
+Line 2:
+import { fetchAuthSession } from 'aws-amplify/auth'
+import awsExports from './aws-exports'
+import { useTranslation } from 'react-i18next'
+import i18n from './i18n/i18n'
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
+import {
+  Globe, User, LogOut, Info, Home, History,
+  Camera, Mic, Send, X, Plus, Search,
+  MessageCircle, Facebook, Instagram, Download,
+  CheckCircle, Edit, Trash2, Share2, ArrowLeft,
+  ChevronRight, Sparkles, Smartphone
+} from 'lucide-react';
+
+import PosterRenderer from './components/posters/PosterRenderer';
+
+Line 632:
+            const session = await fetchAuthSession();
+            idToken = session.tokens?.idToken?.toString() ?? '';
+          } catch (authErr) {
+            console.warn('Auth error in detect:', authErr);
+          }
+
+          console.log('ðŸ” Detecting product from image...');
+
+          const response = await fetch(
+            'https://ycdkmodhbc.execute-api.ap-south-1.amazonaws.com/detect-product',
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(idToken && {
+
+Line 778:
+                const session = await fetchAuthSession();
+                idToken = session.tokens?.idToken?.toString() ?? '';
+              } catch (authErr) {
+                console.warn('Auth error in voice:', authErr);
+              }
+
+              console.log('ðŸŽ™ï¸ Sending audio to API...');
+
+              // STEP A â€” Send audio to voice-to-text
+              const response = await fetch(
+                'https://ycdkmodhbc.execute-api.ap-south-1.amazonaws.com/voice-to-text',
+                {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+
+Line 970:
+      const session = await fetchAuthSession()
+      idToken = session.tokens?.idToken?.toString() ?? ''
+      console.log('Auth token fetched:', idToken ? 'YES âœ“' : 'NO (guest mode)')
+    } catch (authErr) {
+      console.warn('Could not fetch auth session:', authErr)
+      // Continue without token if auth fails
+    }
+
+    // Log what is being sent to API
+    const safeLangCode = LANGUAGE_CODES[formData.adLanguage] || formData.adLanguage || 'en';
+    console.log('ðŸŒ Language code being sent:', safeLangCode)
+
+    console.log('ðŸ“¤ Sending to API:', {
+      productName: formData.productName,
+      price: formData.price,
+
+Line 1260:
+        const session = await fetchAuthSession()
+        idToken =
+          session.tokens?.idToken?.toString() ?? ''
+      } catch (authErr) {
+        console.warn('Chat auth error:', authErr)
+      }
+
+      console.log('ðŸ’¬ Sending to chat API:', userMessage)
+
+      const response = await fetch(
+        'https://ycdkmodhbc.execute-api.ap-south-1.amazonaws.com/chat',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+
+Line 1414:
+        const session = await fetchAuthSession()
+        idToken =
+          session.tokens?.idToken?.toString() ?? ''
+
+        // If userId still unknown try to get from token
+        if (userId === 'unknown') {
+          const payload =
+            session.tokens?.idToken?.payload
+          const tokenUserId =
+            payload?.sub
+            || payload?.email
+            || payload?.['cognito:username']
+            || 'unknown'
+
+          console.log(
+
+Line 1536:
+        const session = await fetchAuthSession()
+        idToken = session.tokens?.idToken?.toString() ?? ''
+        console.log(
+          'ðŸ” History token:',
+          idToken ? 'YES âœ“' : 'NO'
+        )
+      } catch (authErr) {
+        console.warn('Auth error:', authErr)
+      }
+
+      const response = await fetch(
+        'https://ycdkmodhbc.execute-api.ap-south-1.amazonaws.com/poster-history',
+        {
+          method: 'GET',
+          headers: {
+
