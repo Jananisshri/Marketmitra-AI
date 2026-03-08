@@ -471,7 +471,7 @@ const AdPoster = ({ poster }) => {
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    🏠 MAIN APP COMPONENT
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-export default function MarketMitraApp() {
+function MainApp({ signOut }) {
   const { t: i18t } = useTranslation()
   const [view, setView] = useState('dashboard');
   const [uiLanguage, setUiLanguage] = useState(localStorage.getItem('lang') || 'en');
@@ -4301,7 +4301,7 @@ export default function MarketMitraApp() {
                   className="profile-signout-btn"
                   onClick={() => {
                     setProfileMenuOpen(false);
-                    showToast('Signed out successfully', 'info');
+                    signOut();
                   }}
                 >
                   <span className="profile-signout-icon">🚪</span>
@@ -5073,4 +5073,487 @@ export default function MarketMitraApp() {
       )}
     </div>
   );
+}
+
+export default function App() {
+
+  const [isLoggedIn, setIsLoggedIn] =
+    useState(false)
+  const [loginEmail, setLoginEmail] =
+    useState('')
+  const [loginPassword, setLoginPassword] =
+    useState('')
+  const [loginError, setLoginError] =
+    useState('')
+  const [isLoading, setIsLoading] =
+    useState(false)
+
+  const handleLogin = () => {
+    setLoginError('')
+    setIsLoading(true)
+    setTimeout(() => {
+      if (
+        loginEmail === 'demo@marketmitra.com'
+        && loginPassword === 'Demo@123'
+      ) {
+        setIsLoggedIn(true)
+        setIsLoading(false)
+      } else {
+        setLoginError(
+          'Invalid email or password.'
+        )
+        setIsLoading(false)
+      }
+    }, 800)
+  }
+
+  const handleLogout = () => {
+    setIsLoggedIn(false)
+    setLoginEmail('')
+    setLoginPassword('')
+    setLoginError('')
+  }
+
+  if (isLoggedIn) {
+    return (
+      <MainApp signOut={handleLogout} />
+    )
+  }
+
+  return (
+    <>
+      <style>{`
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family:
+            'Noto Sans', 'Plus Jakarta Sans',
+            system-ui, sans-serif;
+        }
+
+        .auth-page-wrap {
+          display: flex;
+          flex-direction: row;
+          min-height: 100vh;
+          height: 100vh;
+          overflow: hidden;
+        }
+
+        /* ── LEFT PANEL ── */
+        .auth-left-panel {
+          width: 52%;
+          min-height: 100vh;
+          background: linear-gradient(
+            145deg,
+            #1A0040 0%,
+            #2D0070 35%,
+            #4C1D95 65%,
+            #6B21A8 100%
+          );
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 60px 56px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .auth-logo-mark {
+          width: 72px;
+          height: 72px;
+          background: linear-gradient(
+            135deg, #D4AF37, #B8860B
+          );
+          border-radius: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 32px;
+          box-shadow: 0 8px 32px rgba(212,175,55,0.40);
+          transform: rotate(-4deg);
+        }
+
+        .auth-logo-icon {
+          font-size: 36px;
+          font-weight: 900;
+          color: #1A0040;
+          font-family: 'Noto Sans Devanagari', sans-serif;
+          transform: rotate(4deg);
+          display: block;
+        }
+
+        .auth-brand-name {
+          font-size: 52px;
+          font-weight: 900;
+          color: white;
+          letter-spacing: -1px;
+          line-height: 1.1;
+          margin: 0 0 12px;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .auth-brand-accent {
+          color: #D4AF37;
+        }
+
+        .auth-brand-tagline {
+          font-size: 18px;
+          color: rgba(255,255,255,0.75);
+          line-height: 1.6;
+          margin: 0 0 48px;
+          font-weight: 400;
+        }
+
+        .auth-left-seal {
+          display: inline-block;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 2px;
+          color: #D4AF37;
+          border: 1px solid rgba(212,175,55,0.40);
+          padding: 6px 14px;
+          border-radius: 4px;
+          width: fit-content;
+          margin-bottom: 10px;
+        }
+
+        .auth-left-footer {
+          font-size: 13px;
+          color: rgba(255,255,255,0.45);
+          margin: 0;
+        }
+
+        .auth-deco-circle-1 {
+          position: absolute;
+          top: -80px;
+          right: -80px;
+          width: 320px;
+          height: 320px;
+          border-radius: 50%;
+          background: rgba(212,175,55,0.06);
+          pointer-events: none;
+        }
+
+        .auth-deco-circle-2 {
+          position: absolute;
+          bottom: -120px;
+          left: -60px;
+          width: 400px;
+          height: 400px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.03);
+          pointer-events: none;
+        }
+
+        .auth-deco-paisley {
+          position: absolute;
+          bottom: 80px;
+          right: 40px;
+          font-size: 120px;
+          color: rgba(212,175,55,0.06);
+          pointer-events: none;
+          line-height: 1;
+          transform: rotate(15deg);
+        }
+
+        /* ── RIGHT PANEL ── */
+        .auth-right-panel {
+          width: 48%;
+          height: 100vh;
+          background: #FAFAFA;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 0 40px;
+          position: relative;
+          overflow-y: auto;
+        }
+
+        .auth-box {
+          width: 100%;
+          max-width: 420px;
+          margin: 0 auto;
+        }
+
+        .auth-box-header {
+          text-align: center;
+          margin-bottom: 32px;
+        }
+
+        .auth-box-title {
+          font-size: 32px;
+          font-weight: 800;
+          color: #1A0040;
+          margin: 0 0 8px;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .auth-box-subtitle {
+          font-size: 14px;
+          color: #6B7280;
+          margin: 0;
+        }
+
+        .auth-login-card {
+          background: white;
+          border-radius: 16px;
+          border: 1px solid rgba(107,33,168,0.12);
+          box-shadow:
+            0 4px 24px rgba(107,33,168,0.08),
+            0 1px 4px rgba(0,0,0,0.04);
+          padding: 32px;
+          width: 100%;
+        }
+
+        .auth-field {
+          margin-bottom: 20px;
+        }
+
+        .auth-field label {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: #374151;
+          margin-bottom: 6px;
+        }
+
+        .auth-field input {
+          width: 100%;
+          padding: 12px 16px;
+          border: 1.5px solid #E5E7EB;
+          border-radius: 10px;
+          font-size: 15px;
+          color: #111827;
+          outline: none;
+          transition: border-color 0.2s;
+          font-family: 'Noto Sans', sans-serif;
+          background: #FAFAFA;
+        }
+
+        .auth-field input:focus {
+          border-color: #6B21A8;
+          background: white;
+          box-shadow: 0 0 0 3px rgba(107,33,168,0.08);
+        }
+
+        .auth-demo-hint {
+          font-size: 11px;
+          color: #9CA3AF;
+          margin-top: 4px;
+          font-style: italic;
+        }
+
+        .auth-error {
+          background: #FEF2F2;
+          border: 1px solid #FECACA;
+          color: #DC2626;
+          padding: 10px 14px;
+          border-radius: 8px;
+          font-size: 13px;
+          margin-bottom: 16px;
+          text-align: center;
+        }
+
+        .auth-signin-btn {
+          width: 100%;
+          padding: 14px;
+          background: linear-gradient(
+            135deg, #6B21A8, #4C1D95
+          );
+          color: white;
+          border: none;
+          border-radius: 10px;
+          font-size: 16px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          margin-top: 8px;
+          letter-spacing: 0.3px;
+        }
+
+        .auth-signin-btn:hover {
+          background: linear-gradient(
+            135deg, #7C3AED, #5B21B6
+          );
+          transform: translateY(-1px);
+          box-shadow: 0 8px 24px rgba(107,33,168,0.35);
+        }
+
+        .auth-signin-btn:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .auth-card-footer {
+          text-align: center;
+          margin-top: 20px;
+          font-size: 12px;
+          color: #9CA3AF;
+        }
+
+        .auth-card-footer span {
+          color: #D4AF37;
+          font-weight: 700;
+        }
+
+        .auth-trust-badges {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-top: 24px;
+          padding: 10px 20px;
+          background: white;
+          border-radius: 30px;
+          border: 1px solid rgba(107,33,168,0.10);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .auth-trust-item {
+          font-size: 12px;
+          font-weight: 600;
+          color: #6B7280;
+          white-space: nowrap;
+        }
+
+        .auth-trust-divider {
+          color: #D1D5DB;
+        }
+
+        @media (max-width: 768px) {
+          .auth-page-wrap {
+            flex-direction: column;
+          }
+          .auth-left-panel {
+            display: none;
+          }
+          .auth-right-panel {
+            width: 100%;
+            padding: 40px 20px;
+          }
+        }
+      `}</style>
+      <div className="auth-page-wrap">
+
+        {/* LEFT PANEL */}
+        <div className="auth-left-panel">
+          <div className="auth-logo-mark">
+            <span className="auth-logo-icon">म</span>
+          </div>
+          <div>
+            <h1 className="auth-brand-name">
+              Market<span className="auth-brand-accent">
+                Mitra
+              </span>
+            </h1>
+            <p className="auth-brand-tagline">
+              AI-Powered Marketing for<br />
+              Indian Small Businesses
+            </p>
+          </div>
+          <div>
+            <span className="auth-left-seal">
+              🇮🇳 VOCAL FOR LOCAL
+            </span>
+            <p className="auth-left-footer">
+              Trusted by small business owners across India
+            </p>
+          </div>
+          <div className="auth-deco-circle-1" />
+          <div className="auth-deco-circle-2" />
+          <div className="auth-deco-paisley">❃</div>
+        </div>
+
+        {/* RIGHT PANEL */}
+        <div className="auth-right-panel">
+          <div className="auth-box">
+
+            <div className="auth-box-header">
+              <h2 className="auth-box-title">
+                Welcome Back
+              </h2>
+              <p className="auth-box-subtitle">
+                Sign in to create your AI marketing posters
+              </p>
+            </div>
+
+            <div className="auth-login-card">
+
+              {loginError && (
+                <div className="auth-error">
+                  {loginError}
+                </div>
+              )}
+
+              <div className="auth-field">
+                <label>Email</label>
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={loginEmail}
+                  onChange={e =>
+                    setLoginEmail(e.target.value)
+                  }
+                />
+                <p className="auth-demo-hint">
+                  Demo: demo@marketmitra.com
+                </p>
+              </div>
+
+              <div className="auth-field">
+                <label>Password</label>
+                <input
+                  type="password"
+                  placeholder="Enter your password"
+                  value={loginPassword}
+                  onChange={e =>
+                    setLoginPassword(e.target.value)
+                  }
+                />
+                <p className="auth-demo-hint">
+                  Demo: Demo@123
+                </p>
+              </div>
+
+              <button
+                className="auth-signin-btn"
+                onClick={handleLogin}
+                disabled={isLoading}
+              >
+                {isLoading ? 'Signing in...' : 'Sign In'}
+              </button>
+
+              <div className="auth-card-footer">
+                Powered by{' '}
+                <span>MarketMitra AI</span> 🇮🇳
+              </div>
+
+            </div>
+
+            <div className="auth-trust-badges">
+              <span className="auth-trust-item">
+                🔒 Secure Login
+              </span>
+              <span className="auth-trust-divider">•</span>
+              <span className="auth-trust-item">
+                ☁️ AWS Powered
+              </span>
+              <span className="auth-trust-divider">•</span>
+              <span className="auth-trust-item">
+                🇮🇳 Made in India
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </>
+  )
 }
