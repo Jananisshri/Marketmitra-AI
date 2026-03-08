@@ -450,7 +450,6 @@ const AdPoster = ({ poster }) => {
           <p className="poster-desc">{poster.description}</p>
         )}
         <hr style={{ margin: '16px 0', border: 'none', height: '1px', background: 'var(--border)' }} />
-        <p style={{ fontSize: '11px', color: 'var(--p3)', fontWeight: 700 }}>{poster.hashtags}</p>
       </div>
       <div className="poster-footer">
         {poster.badge || i18t('callToOrder') || 'QUALITY PRODUCT'}
@@ -1050,9 +1049,6 @@ export default function MarketMitraApp() {
           || posterData.caption
           || '',
 
-        hashtags: posterData.hashtags
-          || '#VocalForLocal #MadeInIndia',
-
         badge: posterData.badge
           || theme.badge
           || 'QUALITY PRODUCT',
@@ -1164,7 +1160,6 @@ export default function MarketMitraApp() {
           formData.adLanguage,
           theme.category
         ),
-        hashtags: '#LocalBusiness #BestPrice #ShopNow',
         badge: null,
         langLabel: getLangLabel(formData.adLanguage),
         color: theme.gradient,
@@ -1587,7 +1582,6 @@ export default function MarketMitraApp() {
           description,
           tagline: item.tagline || '',
           caption: item.caption || '',
-          hashtags: item.hashtags || '',
           contact: item.contact || '',
           badge: item.badge || theme.badge,
 
@@ -4732,21 +4726,6 @@ export default function MarketMitraApp() {
                     style={{ border: 'none', background: 'transparent', padding: 0 }}
                     value={generatedPoster?.cta || ''}
                     readOnly
-                  />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Hashtags</label>
-                <div className="edit-box" style={{ padding: '8px 16px', minHeight: 'auto' }}>
-                  <input
-                    type="text"
-                    className="form-input edit-input"
-                    style={{ border: 'none', background: 'transparent', padding: 0 }}
-                    value={generatedPoster?.hashtags || ''}
-                    onChange={e => setGeneratedPoster(prev =>
-                      ({ ...prev, hashtags: e.target.value })
-                    )}
                   />
                 </div>
               </div>

@@ -4,10 +4,8 @@ import { useLanguage } from '../context/LanguageContext';
 export default function PosterPreview() {
     const { t } = useLanguage();
     const [caption, setCaption] = useState(
-        '✨ Handcrafted Kanjivaram Silk Saree — pure silk, handwoven by skilled artisans. Only ₹2,500. Limited stock! #HandmadeSaree #KanjivaramSilk #BuyLocal #IndianCraft'
+        '✨ Handcrafted Kanjivaram Silk Saree — pure silk, handwoven by skilled artisans. Only ₹2,500. Limited stock!'
     );
-
-    const hashtags = ['#HandmadeSaree', '#KanjivaramSilk', '#BuyLocal', '#IndianCraft'];
 
     const publishBtns = [
         { label: t.btnWhatsApp, bg: '#25D366', color: '#fff' },
@@ -89,24 +87,10 @@ export default function PosterPreview() {
                             }}>₹2,500 / piece</div>
                         </div>
 
-                        {/* Bottom: white */}
                         <div style={{ background: '#fff', padding: '20px 24px' }}>
                             <p style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '14px' }}>
                                 Pure silk, handwoven by skilled artisans of Tamil Nadu. Each saree is a work of art.
                             </p>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-                                {hashtags.map(tag => (
-                                    <span key={tag} style={{
-                                        background: 'rgba(123,79,191,0.1)',
-                                        color: 'var(--purple-mid)',
-                                        fontSize: '0.75rem',
-                                        fontWeight: 600,
-                                        padding: '4px 10px',
-                                        borderRadius: '50px',
-                                        border: '1px solid rgba(123,79,191,0.2)',
-                                    }}>{tag}</span>
-                                ))}
-                            </div>
                         </div>
                     </div>
 
